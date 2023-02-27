@@ -1,4 +1,4 @@
-**Nothing here is guaranteed to not brick your valve forever! Please use with caution**
+**Please use with caution, this FW and methods below may not work and may break your valve forever!**
 Hex file can be downloaded here: https://github.com/jeffegg/EggysIVFW/releases/tag/v0.0.0
 
 # How to communicate with this FW on the valve:
