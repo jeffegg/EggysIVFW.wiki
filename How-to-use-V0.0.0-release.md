@@ -1,6 +1,6 @@
 Hex file can be downloaded here: https://github.com/jeffegg/EggysIVFW/releases/tag/v0.0.0
 
-How to communicate with this FW on the valve:
+# How to communicate with this FW on the valve:
 * The FW follows the standard Pentair Header packet format
   * 0xFF, 0x00, 0xFF, 0xA5
   * Protocol (Setting to 0x1)
@@ -80,3 +80,9 @@ How to communicate with this FW on the valve:
       * Byte 5: valve_uuid[5]
       * Byte 6: 0
       * Byte 7: RS485 Address of the valce
+# Uploading FW
+* You can use an ICD3 or ICD4 with the valve top open and there are 5 pins on the PCB used to program the PIC
+* Or you can use the original FW Bootloader to write the FW:
+  * You can try to use this python program to write the FW: https://github.com/jeffegg/IntelliValveFWUpdater
+  * This is a quick program I used to upload FWs in the past
+*
