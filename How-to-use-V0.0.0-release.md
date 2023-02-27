@@ -1,3 +1,4 @@
+**Nothing here is guaranteed to not brick your valve forever! Please use with caution**
 Hex file can be downloaded here: https://github.com/jeffegg/EggysIVFW/releases/tag/v0.0.0
 
 # How to communicate with this FW on the valve:
@@ -85,7 +86,8 @@ Hex file can be downloaded here: https://github.com/jeffegg/EggysIVFW/releases/t
 * Or you can use the original FW Bootloader to write the FW:
   * You can try to use this python program to write the FW: https://github.com/jeffegg/IntelliValveFWUpdater
   * This is a quick program I used to upload FWs in the past; it should be able to enumerate/find the valve; setup the address, and burn the FW.
-`import main
+```python
+import main
 FWUpdater = main.FWupdater()
 FWUpdater.fw_update_filename = r"<PATH to file>"
 FWUpdater.setup() # This setups the valves addresses and resets, etc
@@ -93,3 +95,5 @@ FWUpdater.setup() # This setups the valves addresses and resets, etc
 # before exiting blue led flash mode run:
 FWUpdater.goto_fw_update_mode()
 # Power cycle the valve and new FW should run
+```
+**Nothing here is guaranteed to not brick your valve forever! Please use with caution**
