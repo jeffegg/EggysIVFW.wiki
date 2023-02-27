@@ -72,11 +72,11 @@ How to communicate with this FW on the valve:
     * Function: 
     * Command: 0x06
     * Data:
-      * Byte 0:
-      * Byte 0:
-      * Byte 0:
-      * Byte 0:
-      * Byte 0:
-      * Byte 0:
-      * Byte 0:
-      * Byte 0:
+      * Byte 0: valve_uuid[0]
+      * Byte 1: valve_uuid[1]
+      * Byte 2: valve_uuid[2]
+      * Byte 3: valve_uuid[3]
+      * Byte 4: valve_uuid[4]
+      * Byte 5: valve_uuid[5]
+      * Byte 6: 0
+      * Byte 7: RS485 Address of the valce
