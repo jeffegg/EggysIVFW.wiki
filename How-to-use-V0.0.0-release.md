@@ -63,8 +63,20 @@ How to communicate with this FW on the valve:
   * VALVE_DEGREES
     * Function: Returns the valve angle and ADC.
     * Command: 0x06
-    * Data: None expected
+    * Data:
+      * Byte 0: Valve Angle (in value between 0x0 and 0x40-> in 3.75 degree increments)
+      * Byte 1: 0
+      * Byte 2: Upper ADC value
+      * Byte 3: LowerADC value
   * VALVE_ADDR
     * Function: 
     * Command: 0x06
-    * Data: None expected
+    * Data:
+      * Byte 0:
+      * Byte 0:
+      * Byte 0:
+      * Byte 0:
+      * Byte 0:
+      * Byte 0:
+      * Byte 0:
+      * Byte 0:
