@@ -84,5 +84,12 @@ Hex file can be downloaded here: https://github.com/jeffegg/EggysIVFW/releases/t
 * You can use an ICD3 or ICD4 with the valve top open and there are 5 pins on the PCB used to program the PIC
 * Or you can use the original FW Bootloader to write the FW:
   * You can try to use this python program to write the FW: https://github.com/jeffegg/IntelliValveFWUpdater
-  * This is a quick program I used to upload FWs in the past
-*
+  * This is a quick program I used to upload FWs in the past; it should be able to enumerate/find the valve; setup the address, and burn the FW.
+`import main
+FWUpdater = main.FWupdater()
+FWUpdater.fw_update_filename = r"<PATH to file>"
+FWUpdater.setup() # This setups the valves addresses and resets, etc
+# power cycle valve
+# before exiting blue led flash mode run:
+FWUpdater.goto_fw_update_mode()
+# Power cycle the valve and new FW should run
