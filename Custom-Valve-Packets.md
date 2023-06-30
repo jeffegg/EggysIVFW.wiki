@@ -43,7 +43,7 @@ Sent after ?
 
 Sent after VALVE_GET_SETTINGS
 
-### VALVE SETTING: VALVE_EEPROM
+### VALVE EEPROM: VALVE_EEPROM
 |HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
 |------|--------|-----------|------|-------|-----------|----|--------|
 |0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x39|1+EEPROM_LEN|EEPROM_LOC EEPROM_VAL |CHECKSUM|
@@ -63,3 +63,46 @@ Sent after ?
 |0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x41|1|MODE |CHECKSUM|
 
 Sent after VALVE_GET_MODE
+
+# Packets Received by Valve
+### VALVE ID UUID: VALVE_IDENTIFY_UUID
+|HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
+|------|--------|-----------|------|-------|-----------|----|--------|
+|0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x10|1|1|CHECKSUM|
+Will look for UUID and then flash leds for 1 minutes
+
+### VALVE ID ADDRESS: VALVE_IDENTIFY_ADDR
+|HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
+|------|--------|-----------|------|-------|-----------|----|--------|
+|0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x12|1|1|CHECKSUM|
+Will look for ADDRESS and then flash leds for 1 minutes
+
+### VALVE SET ADDRESS: VALVE_SET_ADDR
+|HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
+|------|--------|-----------|------|-------|-----------|----|--------|
+|0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x20|1|VALVE_ADDRESS|CHECKSUM|
+Set Valve Address
+
+### VALVE GET ADDRESS: VALVE_GET_ADDR
+|HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
+|------|--------|-----------|------|-------|-----------|----|--------|
+|0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x21|1|1|CHECKSUM|
+Get Valve Address
+
+### VALVE GET UUID: VALVE_GET_UUID
+|HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
+|------|--------|-----------|------|-------|-----------|----|--------|
+|0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x24|1|1|CHECKSUM|
+Get Valve UUID
+
+### VALVE SET ENDSTOP: VALVE_SET_ENDSTOPS
+|HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
+|------|--------|-----------|------|-------|-----------|----|--------|
+|0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x28|2|ENDSTOP0_VAL, ENDSTOP24_VAL|CHECKSUM|
+Set Valve Endstop Values
+
+### VALVE GET ENDSTOPS: VALVE_GET_ENDSTOPS
+|HEADER|PROTOCAL|DESTINATION|SOURCE|COMMAND|DATA LENGTH|DATA|CHECKSUM|
+|------|--------|-----------|------|-------|-----------|----|--------|
+|0xFF00FFA5|0x1|0x15|VALVE ADDRESS|0x2A|1|1|CHECKSUM|
+Get Endstop values
