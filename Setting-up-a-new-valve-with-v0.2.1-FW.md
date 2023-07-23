@@ -34,6 +34,7 @@ python
 * Run the following commands to burn the FW:
 
 `
+
 import main
 fw_updater = main.FWUpdater()
 fw_updater.fw_update_filename=r"EggysIVFW__master_c47e492_2023-07-23.default.hex"
