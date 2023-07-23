@@ -1,7 +1,7 @@
 ### WORD OF CAUTION
 * Use of this FW and SW is at your own risk. I do not guarantee your valve will work ever again, and if using on a pool there is not a catastrophic failure.
 * I recommend not to use this on any live pools until we get some feedback!
-* ** Again this is alpha quality FW/SW and I will not be able to promise this will not cause issues**_
+* ** Again this is alpha quality FW/SW and I will not be able to promise this will not cause issues**
 
 ### Requirements
 * Pentair IntelliValve® Valve Actuator connect - currently only support 1 valve with new FW.
