@@ -1,3 +1,8 @@
+### WORD OF CAUTION
+* Use of this FW and SW is at your own risk. I do not guarantee your valve will work ever again, and if using on a pool there is not a catastrophic failure.
+* I recommend not to use this on any live pools until we get some feedback!
+* Again this is alpha quality FW/SW and I will not be able to 
+
 ### Requirements
 * Pentair IntelliValve® Valve Actuator connect - currently only support 1 valve with new FW.
 * 24VAC power supply for valve
@@ -46,6 +51,7 @@ fw_updater.exit_fw_update_mode()
 `
 * The blue light will flash for about 15 seconds and all the position LEDs (Red) will be on. 
 * You should boot back into Auto mode one the valve and be running my FW. 
+* I recommend Power cycling the valve
 
 ### Using Intellivalve in njsPC
 * Start njsPC (pm2 start njsPC is what I use)
