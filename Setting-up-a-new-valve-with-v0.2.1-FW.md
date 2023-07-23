@@ -28,7 +28,7 @@ mkdir fwupdate
 cd fwupdate/
 wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/valveUpdater.zip
 unzip valveUpdater.zip
-wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/EggysIVFW__master_6378731_2023-07-22.default.hex
+wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/EggysIVFW__master_c47e492_2023-07-23.default.hex
 * Start a Python session (I'm using 3.9.2 version, but anything above 3.6 "should" work
 python
 * Run the following commands to burn the FW:
@@ -36,7 +36,7 @@ python
 `
 import main
 fw_updater = main.FWUpdater()
-fw_updater.fw_update_filename=r"EggysIVFW__master_6378731_2023-07-22.default.hex"
+fw_updater.fw_update_filename=r"EggysIVFW__master_c47e492_2023-07-23.default.hex"
 fw_updater.setup(rs485_loc="/dev/ttyUSB0") # SET THIS TO YOUR RS485 adaptor location - If you don't know it, this should print it out for you
 fw_updater.goto_fw_update_mode() # You must run this line while the blue mode led is flashing or rerun the above line.
 `
