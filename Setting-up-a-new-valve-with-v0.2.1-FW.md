@@ -26,9 +26,9 @@
 * Download the FW and update tools:
 mkdir fwupdate
 cd fwupdate/
-wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.0/valveUpdater.zip
+wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/valveUpdater.zip
 unzip valveUpdater.zip
-wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.0/EggysIVFW__master_6378731_2023-07-22.default.hex
+wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/EggysIVFW__master_6378731_2023-07-22.default.hex
 * Start a Python session (I'm using 3.9.2 version, but anything above 3.6 "should" work
 python
 * Run the following commands to burn the FW:
