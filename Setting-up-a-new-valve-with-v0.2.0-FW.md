@@ -64,3 +64,5 @@ fw_updater.exit_fw_update_mode()
 
 * The Endstops should match what was set previously on the valve and valve position and selected endstop should be accurate!
 * Once the circuit has been set you can save the valve. This should move to provisioned mode and njsPC will now send periodic messages. After about 30 seconds the Green Auto light should slowly flash to show the valve is provisioned and communicating with njsPC!
+* Congrats, your valve is now on the new FW. You should be able to customize the endstops in the valve menu. I'm working to add the circuit feature like pumps have to allow custom settings. Its there but not implemented. 
+* Please let me know any feedback
