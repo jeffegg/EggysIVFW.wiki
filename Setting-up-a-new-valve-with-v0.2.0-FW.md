@@ -1,5 +1,5 @@
 ### Requirements
-* Pentair IntelliValve® Valve Actuator connect - currently only support 1 valve.
+* Pentair IntelliValve® Valve Actuator connect - currently only support 1 valve with new FW.
 * 24VAC power supply for valve
 * Raspberry pi
 * RS485 adaptor
@@ -11,5 +11,56 @@
 * Connect Yellow and Green wires from valve to RS485 adaptor. Green is RS485-, Yellow is RS48S+
 
 ### Loading Valve FW
-* Stop njsPC for now
-* 
+* With njsPC, dashPanel and REM started verify you can see the following in the logs on the raspberry pi for njsPC.
+  * You should see something like this in your log file, your UUID will be different than mine, and each valve should be unique:
+<img width="530" alt="image" src="https://github.com/jeffegg/EggysIVFW/assets/1361872/732fc98e-ff32-4f2b-bbe0-dd2fc1ca37c7">
+
+  * Note the UUID for later.
+  * If you do not see the Hail Seen(82) from valve with Pentair FW: message check your rs485 connections, etc. Stop and fix now!
+* Stop njsPC (I use PM2 so I do pm2 stop njsPC)
+* Download the FW and update tools:
+mkdir fwupdate
+cd fwupdate/
+wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.0/valveUpdater.zip
+unzip valveUpdater.zip
+wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.0/EggysIVFW__master_6378731_2023-07-22.default.hex
+* Start a Python session (I'm using 3.9.2 version, but anything above 3.6 "should" work
+python
+* Run the following commands to burn the FW:
+
+`
+import main
+fw_updater = main.FWUpdater()
+fw_updater.fw_update_filename=r"EggysIVFW__master_6378731_2023-07-22.default.hex"
+fw_updater.setup(rs485_loc="/dev/ttyUSB0") # SET THIS TO YOUR RS485 adaptor location - If you don't know it, this should print it out for you
+fw_updater.goto_fw_update_mode() # You must run this line while the blue mode led is flashing or rerun the above line.
+`
+
+* Your FW should now be flashing, this will take about 7 minutes. 
+  * During this time the Blue Mode led will flash, and you will slowly see the RED position LEDS fill from 0 to 24. 
+  * The LEDS will not fully fill (I don't use all FW space). 
+  * When the script completes the RED position LEDs will turn off and just leave the blue led
+* In the python console run:
+`
+fw_updater.exit_fw_update_mode()
+`
+* The blue light will flash for about 15 seconds and all the position LEDs (Red) will be on. 
+* You should boot back into Auto mode one the valve and be running my FW. 
+
+### Using Intellivalve in njsPC
+* Start njsPC (pm2 start njsPC is what I use)
+* Once njsPSC starts up, open njsPC logs
+* Press the Save button and Red button on the Valve this should send out a Hail packet to njsPC with a bunch of info like below
+
+<img width="889" alt="image" src="https://github.com/jeffegg/EggysIVFW/assets/1361872/4a7a93d4-52b7-4a58-9994-18d4e4d2b58d">
+
+* And in the Valve menu in dashPanel you should see:
+
+<img width="523" alt="image" src="https://github.com/jeffegg/EggysIVFW/assets/1361872/e3c0d4bb-7a45-4af2-be33-7541aed3fb3a">
+
+* Set the circuit to something, I setup a new circuit called iValve beforehand. You should see something like below for the valve. Please verify the FW tag, branch, Git hash, and Date match.
+
+<img width="483" alt="image" src="https://github.com/jeffegg/EggysIVFW/assets/1361872/f0b2cea8-e6fc-41f5-aeaa-94b5613bc9c1">
+
+* The Endstops should match what was set previously on the valve and valve position and selected endstop should be accurate!
+* Once the circuit has been set you can save the valve. This should move to provisioned mode and njsPC will now send periodic messages. After about 30 seconds the Green Auto light should slowly flash to show the valve is provisioned and communicating with njsPC!
