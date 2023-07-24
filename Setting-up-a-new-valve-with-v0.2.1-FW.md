@@ -24,11 +24,11 @@
   * If you do not see the Hail Seen(82) from valve with Pentair FW: message check your rs485 connections, etc. Stop and fix now!
 * Stop njsPC (I use PM2 so I do pm2 stop njsPC)
 * Download the FW and update tools:
-mkdir fwupdate
-cd fwupdate/
-wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/valveUpdater.zip
-unzip valveUpdater.zip
-wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/EggysIVFW__master_c47e492_2023-07-23.default.hex
+`mkdir fwupdate`
+`cd fwupdate/`
+`wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/valveUpdater.zip`
+`unzip valveUpdater.zip`
+`wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/EggysIVFW__master_c47e492_2023-07-23.default.hex`
 * Start a Python session (I'm using 3.9.2 version, but anything above 3.6 "should" work
 python
 * Run the following commands to burn the FW:
