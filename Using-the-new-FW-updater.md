@@ -11,7 +11,7 @@ tabulate => pip install tabulate
 5) Verification and recovery of each 64 byte block when downloading. Works well in noisy environment with Pentair Valve's shouting.
 6) Significant improvement of FW update time (around 1 minute vs 7)
 
-#Usage
+## Usage
 
 ```python
 import main
