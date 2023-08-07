@@ -25,29 +25,23 @@
 * Stop njsPC (I use PM2 so I do pm2 stop njsPC)
 * Download the FW and update tools:
 
-`mkdir fwupdate`
-
-`cd fwupdate/`
-
-`wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/valveUpdater.zip`
-
-`unzip valveUpdater.zip`
-
-`wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/EggysIVFW__master_c47e492_2023-07-23.default.hex`
-
+```
+mkdir fwupdate
+cd fwupdate/
+wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/valveUpdater.zip
+unzip valveUpdater.zip
+wget https://github.com/jeffegg/EggysIVFW/releases/download/v0.2.1/EggysIVFW__master_c47e492_2023-07-23.default.hex
+```
 * Start a Python session (I'm using 3.9.2 version, but anything above 3.6 "should" work
 python
 * Run the following commands to burn the FW:
-
-`import main`
-
-`fw_updater = main.FWUpdater()`
-
-`fw_updater.fw_update_filename=r"EggysIVFW__master_c47e492_2023-07-23.default.hex"`
-
-`fw_updater.setup(rs485_loc="/dev/ttyUSB0") # SET THIS TO YOUR RS485 adaptor location - If you don't know it, this should print it out for you`
-
-`fw_updater.goto_fw_update_mode() # You must run this line while the blue mode led is flashing or rerun the above line.`
+```python
+import main`
+fw_updater = main.FWUpdater()
+fw_updater.fw_update_filename=r"EggysIVFW__master_c47e492_2023-07-23.default.hex"
+fw_updater.setup(rs485_loc="/dev/ttyUSB0") # SET THIS TO YOUR RS485 adaptor location - If you don't know it, this should print it out for you
+fw_updater.goto_fw_update_mode() # You must run this line while the blue mode led is flashing or rerun the above line.
+```
 
 
 * Your FW should now be flashing, this will take about 7 minutes. 
@@ -55,9 +49,9 @@ python
   * The LEDS may not fully fill (I don't use all FW space). 
   * When the script completes the RED position LEDs will turn off and just leave the blue led
 * In the python console run:
-`
+```python
 fw_updater.exit_fw_update_mode()
-`
+```
 * The blue light will flash for about 15 seconds and all the position LEDs (Red) will be on. 
 * You should boot back into Auto mode one the valve and be running my FW. 
 * I recommend Power cycling the valve
